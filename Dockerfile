@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Install R packages
-RUN R -e "install.packages(c('shiny', 'caret', 'ranger', 'dplyr'), repos='https://cloud.r-project.org/')"
+RUN R -e "install.packages(c('shiny', 'shinyWidgets', 'caret', 'ranger', 'dplyr'), repos='https://cloud.r-project.org/')"
 
 # Create app directory
 RUN mkdir -p /app/models
