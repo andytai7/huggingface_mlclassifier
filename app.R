@@ -19,8 +19,8 @@ library(glue)
 library(rmarkdown)
 
 # ---- Load models ----
-rf_od  <- readRDS("RF_OD_slim.rds")
-rf_fod <- readRDS("RF_FOD_slim.rds")
+rf_od  <- readRDS("models/RF_OD_slim.rds")
+rf_fod <- readRDS("models/RF_FOD_slim.rds")
 
 # ---- Feature groups ----
 medical <- c("ost","diabetes_date_b","hypertension_date_b","asthma_date_b","copd_date_b",
@@ -90,8 +90,8 @@ safe01 <- function(x) {
 # ---- UI ----
 ui <- fluidPage(
   tags$head(
-    tags$link(rel = "stylesheet", type = "text/css", href = "assets/styles.css"),
-    tags$script(src = "assets/app.js")
+    tags$link(rel = "stylesheet", type = "text/css", href = "styles.css"),
+    tags$script(src = "app.js")
   ),
   div(class = "main-container",
       div(class = "header", h2("Overdose Risk Assessment"),
